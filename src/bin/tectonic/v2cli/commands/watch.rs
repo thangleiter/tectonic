@@ -139,6 +139,7 @@ impl WatchCommand {
                         action.list_jobs().for_each(|(_, job)| {
                             job.stop();
                         });
+                        action.quit();
                         return action;
                     }
 
