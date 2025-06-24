@@ -104,6 +104,7 @@ anyhow = "1.0.80"
 tar = "0.4.40"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+which = "8.0.0"
 
 [features]
 default = ["geturl-reqwest", "serialization"]
