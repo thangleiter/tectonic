@@ -241,6 +241,13 @@ fn graphite_basic() {
 }
 
 #[test]
+fn otf_ot_shaper() {
+    TestCase::new("otf_ot_shaper")
+        .expect(Ok(TexOutcome::Warnings))
+        .go()
+}
+
+#[test]
 fn prim_creationdate() {
     TestCase::new("prim_creationdate").go()
 }
@@ -362,4 +369,15 @@ fn xetex_g_builtins() {
 #[test]
 fn xetex_ot_builtins() {
     TestCase::new("xetex_ot_builtins").check_pdf(true).go()
+}
+
+#[test]
+fn pdf_fstream() {
+    // Need to do this here since we call test_path unusually early.
+    util::set_test_root();
+
+    TestCase::new("pdf_fstream")
+        .with_fs(&test_path(&["tex-outputs"]))
+        .check_pdf(true)
+        .go()
 }
